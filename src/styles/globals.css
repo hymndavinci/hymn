@@ -1161,6 +1161,233 @@ html.js-anim [data-reveal="in"] {
   object-fit: contain;
 }
 
+.edu-item__cert {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Principles & Interests (borderless editorial) */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.principle__num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent);
+}
+
+.principle__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.principle__desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.interests-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.interests-row__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.interests-row__items {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* Experience Timeline */
+.timeline {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 38px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.timeline__marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 5px;
+}
+
+.timeline__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.timeline__dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  margin-right: 9px;
+}
+
+.timeline__dot--active {
+  background: var(--accent);
+}
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline__item:last-child .timeline__body {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.timeline__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.timeline__role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.timeline__meta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.timeline__status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.timeline__status--current {
+  color: var(--accent);
+}
+
+.timeline__desc {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Learning Path — 2-column borderless numbered grid */
+.learning-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  border-top: 1px solid var(--border);
+}
+
+.learning-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.learning-item__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.learning-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.learning-item__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.learning-item__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
 .edu-item__title {
   font-weight: 700;
   font-size: 15.5px;
@@ -1309,7 +1536,8 @@ html[data-mode="light"] .icon-light-invert {
 /* Footer */
 .footer {
   border-top: 1px solid var(--border);
-  padding-block: 32px;
+  padding-top: 36px;
+  padding-bottom: 12px;
 }
 
 .footer__inner {
@@ -1338,6 +1566,20 @@ html[data-mode="light"] .icon-light-invert {
 
 .footer__links a:hover {
   color: var(--accent);
+}
+
+.footer-wordmark {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 17vw, 15rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+  user-select: none;
+  pointer-events: none;
 }
 
 /* Modals (Project Preview + Tokens Inspector) */
@@ -1505,6 +1747,8 @@ html[data-mode="light"] .icon-light-invert {
 
   .projects-grid,
   .about-layout,
+  .principles-grid,
+  .learning-grid,
   .stack-card,
   .contact-layout,
   .modal-box {

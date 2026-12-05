@@ -1,0 +1,83 @@
+---
+const experiences = [
+  {
+    id: "01",
+    role: "Community Owner",
+    status: "Current",
+    company: "Dahayu",
+    period: "2024 — now",
+    description:
+      "Founded and managed Dahayu Community with 400+ active members. Led moderation, operations, community growth, events, and development coordination to keep the environment active and organized.",
+  },
+  {
+    id: "02",
+    role: "Freelance Developer",
+    status: "Completed",
+    company: "Discord Client",
+    period: "2026",
+    description:
+      "Built a custom Discord-based project for a client by translating requirements into functional features, managing the development process independently, and delivering the requested result on time.",
+  },
+  {
+    id: "03",
+    role: "Website Developer",
+    status: "Current",
+    company: "Kh1ev Community",
+    period: "2024 — now",
+    description:
+      "Developing the official Kh1ev Community website with a focus on frontend implementation, responsive layout, and clear user experience.",
+  },
+];
+---
+
+<section id="experience" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <div class="section__kicker">Experience</div>
+        <h2 class="section__title">Practical work</h2>
+      </div>
+      <p class="section__sub">
+        Community, freelance, and website work shaped by clear execution and
+        steady collaboration.
+      </p>
+    </div>
+
+    <ol class="timeline">
+      {
+        experiences.map((exp, idx) => (
+          <li class="timeline__item" data-reveal style={`--reveal-i: ${idx}`}>
+            <div class="timeline__marker">
+              <span class="timeline__num">{exp.id}</span>
+              <span
+                class:list={[
+                  "timeline__dot",
+                  exp.status === "Current" && "timeline__dot--active",
+                ]}
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="timeline__body">
+              <div class="timeline__top">
+                <h3 class="timeline__role">{exp.role}</h3>
+                <span class="timeline__meta">
+                  {exp.company} · {exp.period}
+                </span>
+                <span
+                  class:list={[
+                    "timeline__status",
+                    exp.status === "Current" && "timeline__status--current",
+                  ]}
+                >
+                  {exp.status}
+                </span>
+              </div>
+              <p class="timeline__desc">{exp.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

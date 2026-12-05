@@ -1,0 +1,84 @@
+---
+const learningItems = [
+  {
+    id: "01",
+    title: "Programming fundamentals",
+    description: "Writing clear logic and understanding how code executes.",
+  },
+  {
+    id: "02",
+    title: "Data structures & algorithms",
+    description:
+      "Learning how data is organized and how problems can be solved efficiently.",
+  },
+  {
+    id: "03",
+    title: "Web systems",
+    description:
+      "Understanding how frontend, backend, APIs, and servers communicate.",
+  },
+  {
+    id: "04",
+    title: "Application architecture",
+    description:
+      "Structuring features, data flow, and components so applications stay maintainable.",
+  },
+  {
+    id: "05",
+    title: "Databases",
+    description:
+      "Designing data models, writing queries, and managing relationships.",
+  },
+  {
+    id: "06",
+    title: "Operating systems",
+    description:
+      "Studying processes, files, memory, and the system layer underneath applications.",
+  },
+  {
+    id: "07",
+    title: "Git, Linux & tooling",
+    description:
+      "Using developer tools to build, debug, and manage projects with better control.",
+  },
+  {
+    id: "08",
+    title: "Problem solving",
+    description:
+      "Breaking complex ideas into smaller steps that can be tested and improved.",
+  },
+];
+---
+
+<section id="learning" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <div class="section__kicker">Learning path</div>
+        <h2 class="section__title">Computer science foundation</h2>
+      </div>
+      <p class="section__sub">
+        Core areas I am building step by step to strengthen how I reason about
+        software systems.
+      </p>
+    </div>
+
+    <ol class="learning-grid">
+      {
+        learningItems.map((item, idx) => (
+          <li
+            class="learning-item"
+            data-reveal
+            style={`--reveal-i: ${idx % 4}`}
+          >
+            <span class="learning-item__num">{item.id}</span>
+            <div class="learning-item__content">
+              <h3 class="learning-item__title">{item.title}</h3>
+              <p class="learning-item__desc">{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
