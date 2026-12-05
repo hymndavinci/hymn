@@ -49,23 +49,9 @@ import projects from "../data/projects.json";
 
               <p class="work-card__desc">{project.projectDescription}</p>
 
-              <ul
-                class="work-card__tags"
-                aria-label={`${project.projectTitle} stack`}
-              >
-                {project.projectTechnologies.map((tech) => (
-                  <li>
-                    <img
-                      src={`/icons/${tech.icon}.svg`}
-                      alt=""
-                      width="14"
-                      height="14"
-                      loading="lazy"
-                    />
-                    <span>{tech.name}</span>
-                  </li>
-                ))}
-              </ul>
+              <p class="work-card__stack">
+                {project.projectTechnologies.map((t) => t.name).join(" / ")}
+              </p>
 
               <div class="work-card__foot">
                 <div class="work-links">
@@ -160,14 +146,5 @@ import projects from "../data/projects.json";
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && activeModal) closeModal(activeModal);
-  });
-
-  // Mouse-tracking accent spotlight on project cards
-  document.querySelectorAll<HTMLElement>(".work-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    });
   });
 </script>
