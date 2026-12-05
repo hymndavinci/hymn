@@ -18,11 +18,15 @@ import projects from "../data/projects.json";
 
     <div class="projects-grid">
       {
-        projects.map((project) => (
-          <article class="work-card">
+        projects.map((project, idx) => (
+          <article class="work-card" data-reveal style={`--reveal-i: ${idx}`}>
             <button
               type="button"
-              class="work-card__media open-modal-btn"
+              class:list={[
+                "work-card__media open-modal-btn",
+                project.id === "kasir-pintar" && "work-card__media--center",
+                project.id === "hymn-router" && "work-card__media--upper",
+              ]}
               data-target={`modal-${project.id}`}
               aria-label={`Inspect ${project.projectTitle}`}
             >
@@ -156,5 +160,14 @@ import projects from "../data/projects.json";
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && activeModal) closeModal(activeModal);
+  });
+
+  // Mouse-tracking accent spotlight on project cards
+  document.querySelectorAll<HTMLElement>(".work-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
   });
 </script>

@@ -1,21 +1,35 @@
 ---
 import { ComponentPlayground } from "../components/ComponentPlayground.jsx";
+
+const tickerItems = [
+  "HymnGuard",
+  "Hymn Router",
+  "KasirPintar AI",
+  "bunnyjellycat",
+  "TypeScript",
+  "Next.js",
+  "React 19",
+  "Astro",
+  "Tailwind CSS",
+  "PostgreSQL",
+  "Node.js",
+];
 ---
 
 <section id="home" class="hero">
   <div class="wrap">
     <ComponentPlayground client:load />
 
-    <div class="hero__role">
+    <div class="hero__role hero-stagger-1">
       FRONTEND &amp; FULL-STACK DEVELOPER · PURWOKERTO · ID
     </div>
 
-    <h1 class="hero__headline">
+    <h1 class="hero__headline hero-stagger-2">
       I build web products
       <span class="hero__headline-outline">people actually use.</span>
     </h1>
 
-    <p class="hero__bio">
+    <p class="hero__bio hero-stagger-3">
       I work across the full stack to ship fast, zero-friction software:
       <strong>
         security checkers, AI gateways, SME financial apps, and self-hosted
@@ -24,7 +38,7 @@ import { ComponentPlayground } from "../components/ComponentPlayground.jsx";
       Built with TypeScript, React, Next.js, and Astro.
     </p>
 
-    <div class="hero__actions">
+    <div class="hero__actions hero-stagger-4">
       <a href="#projects" class="btn btn--primary">
         <span>Explore selected work</span>
         <span aria-hidden="true">↓</span>
@@ -41,3 +55,28 @@ import { ComponentPlayground } from "../components/ComponentPlayground.jsx";
     </div>
   </div>
 </section>
+
+<div class="marquee" aria-label="Featured projects and technologies">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      {
+        tickerItems.map((item) => (
+          <span class="marquee__item">
+            <span class="marquee__dot" aria-hidden="true" />
+            <span>{item}</span>
+          </span>
+        ))
+      }
+    </div>
+    <div class="marquee__group" aria-hidden="true">
+      {
+        tickerItems.map((item) => (
+          <span class="marquee__item">
+            <span class="marquee__dot" />
+            <span>{item}</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</div>

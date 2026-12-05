@@ -51,8 +51,8 @@ const stackGroups = [
 
     <div class="stack-groups">
       {
-        stackGroups.map((group) => (
-          <div class="stack-card">
+        stackGroups.map((group, idx) => (
+          <div class="stack-card" data-reveal style={`--reveal-i: ${idx}`}>
             <div class="stack-card__head">{group.title}</div>
             <ul class="stack-pills">
               {group.items.map((item) => (

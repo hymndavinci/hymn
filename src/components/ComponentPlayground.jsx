@@ -32,8 +32,9 @@ export const ComponentPlayground = () => {
   const [sliderVal, setSliderVal] = useState(62);
   const [toastMsg, setToastMsg] = useState("Design tokens updated successfully");
   const [btnClicks, setBtnClicks] = useState(0);
+  const [rippleKey, setRippleKey] = useState(0);
 
-  const initPositions = () => {
+  const initPositions = (animateDrop = false) => {
     const stage = stageRef.current;
     if (!stage) return;
     const w = stage.clientWidth;
@@ -43,7 +44,7 @@ export const ComponentPlayground = () => {
     bodiesRef.current = INITIAL_LAYOUT.map((item, idx) => ({
       ...item,
       px: item.x * w,
-      py: item.y * h,
+      py: animateDrop ? item.y * h - 42 - (idx % 4) * 14 : item.y * h,
       baseX: item.x * w,
       baseY: item.y * h,
       baseRot: item.rot,
@@ -53,6 +54,7 @@ export const ComponentPlayground = () => {
       scale,
       phase: idx * 0.73,
       moved: false,
+      settling: animateDrop,
     }));
 
     bodiesRef.current.forEach((b) => {
@@ -69,10 +71,23 @@ export const ComponentPlayground = () => {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) setPaused(true);
 
-    initPositions();
-    const onResize = () => initPositions();
+    initPositions(!prefersReduced);
+
+    const onResize = () => initPositions(false);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+
+    const mo = new MutationObserver(() => {
+      setRippleKey((k) => k + 1);
+    });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-accent"],
+    });
+
+    return () => {
+      window.removeEventListener("resize", onResize);
+      mo.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -120,6 +135,13 @@ export const ComponentPlayground = () => {
               }
               el.style.transform = `translate3d(${b.px}px, ${b.py}px, 0) rotate(${b.rot}deg) scale(${b.scale})`;
             } else {
+              if (b.settling) {
+                b.py += (b.baseY - b.py) * 0.14;
+                if (Math.abs(b.baseY - b.py) < 0.4) {
+                  b.py = b.baseY;
+                  b.settling = false;
+                }
+              }
               const dy = Math.sin(t * 1.15 + b.phase) * 3.5;
               const dr = Math.cos(t * 0.85 + b.phase) * 0.9;
               el.style.transform = `translate3d(${b.px}px, ${b.py + dy}px, 0) rotate(${b.baseRot + dr}deg) scale(${b.scale})`;
@@ -202,7 +224,7 @@ export const ComponentPlayground = () => {
           <button
             type="button"
             className="text-control"
-            onClick={() => initPositions()}
+            onClick={() => initPositions(true)}
           >
             Reset layout
           </button>
@@ -222,6 +244,7 @@ export const ComponentPlayground = () => {
         ref={stageRef}
         aria-label="Interactive design system component playground — drag components or test controls"
       >
+        {rippleKey > 0 && <div key={rippleKey} className="playground-ripple" aria-hidden="true" />}
         {/* 1. Primary Button */}
         <div className="pg-item" {...bindDrag("button")}>
           <button
