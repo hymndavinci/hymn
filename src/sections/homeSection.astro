@@ -1,94 +1,43 @@
 ---
-const wordmarkGlyphs = [
-  { char: "h", advance: 576 },
-  { char: "y", advance: 518 },
-  { char: "m", advance: 862 },
-  { char: "n", advance: 584 },
-  { char: "d", advance: 572 },
-  { char: "a", advance: 510 },
-  { char: "v", advance: 504 },
-  { char: "i", advance: 288 },
-  { char: "n", advance: 584 },
-  { char: "c", advance: 476 },
-  { char: "i", advance: 288 },
-];
+import { ComponentPlayground } from "../components/ComponentPlayground.jsx";
 ---
 
 <section id="home" class="hero">
-  <div class="container">
-    <div class="hero__sheet-header">
-      <span>Wordmark proof</span>
-      <span>Hedvig Letters Serif, units of 1000</span>
-      <span id="glyph-readout" class="num">Point at a letter to measure it</span>
+  <div class="wrap">
+    <ComponentPlayground client:load />
+
+    <div class="hero__role">
+      FRONTEND &amp; FULL-STACK DEVELOPER · PURWOKERTO · ID
     </div>
 
-    <div class="specimen-stage">
-      <div class="specimen-frame crop crop--sheet">
-        <div class="specimen-wordmark" aria-hidden="true">
-          {
-            wordmarkGlyphs.map((g, idx) => (
-              <span
-                class="specimen-glyph"
-                data-glyph={g.char}
-                data-advance={g.advance}
-                data-index={idx}
-              >
-                {g.char}
-              </span>
-            ))
-          }
-        </div>
-      </div>
+    <h1 class="hero__headline">
+      I build web products
+      <span class="hero__headline-outline">people actually use.</span>
+    </h1>
 
-      <div class="specimen-metrics" aria-hidden="true">
-        <span>Ascender 800</span>
-        <span>Cap height 700</span>
-        <span>x-height 520</span>
-        <span>Baseline 0</span>
-        <span>Descender -247</span>
-      </div>
-    </div>
+    <p class="hero__bio">
+      I work across the full stack to ship fast, zero-friction software:
+      <strong>
+        security checkers, AI gateways, SME financial apps, and self-hosted
+        dashboards.
+      </strong>
+      Built with TypeScript, React, Next.js, and Astro.
+    </p>
 
-    <div class="hero__ledge">
-      <h1 class="hero__title">Web software built in Purwokerto.</h1>
-
-      <div class="hero__copy">
-        <p class="hero__lede">
-          Bintang builds security checkers, AI gateways, and financial tools in
-          TypeScript.
-        </p>
-        <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary crop">See the work</a>
-          <a
-            href="https://github.com/hymndavinci"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn crop"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
+    <div class="hero__actions">
+      <a href="#projects" class="btn btn--primary">
+        <span>Explore selected work</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+      <a
+        href="https://github.com/hymndavinci"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn"
+      >
+        <span>GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
-
-<script>
-  const readout = document.getElementById("glyph-readout");
-  const glyphs = document.querySelectorAll<HTMLElement>(".specimen-glyph");
-
-  glyphs.forEach((glyph) => {
-    const show = () => {
-      glyphs.forEach((g) => g.removeAttribute("data-active"));
-      glyph.setAttribute("data-active", "true");
-      if (readout) {
-        const ch = glyph.dataset.glyph ?? "";
-        const adv = glyph.dataset.advance ?? "";
-        readout.textContent = `Glyph "${ch}" advance ${adv} u`;
-      }
-    };
-
-    glyph.addEventListener("mouseenter", show);
-    glyph.addEventListener("click", show);
-  });
-</script>

@@ -1,7 +1,7 @@
 ---
 const stackGroups = [
   {
-    group: "Languages and UI",
+    title: "Languages & UI",
     items: [
       { name: "TypeScript", icon: "typescript.svg" },
       { name: "JavaScript", icon: "javascript.svg" },
@@ -14,20 +14,20 @@ const stackGroups = [
     ],
   },
   {
-    group: "Runtime and data",
+    title: "Runtime & Data",
     items: [
       { name: "Node.js", icon: "node.svg" },
       { name: "Express", icon: "express.svg" },
       { name: "PostgreSQL", icon: "postgresql.svg" },
       { name: "Python", icon: "python.svg" },
-      { name: "Bash", icon: "bash.svg" },
+      { name: "Bash", icon: "bash.svg", lightInvert: true },
     ],
   },
   {
-    group: "Workflow and tools",
+    title: "Workflow & Tools",
     items: [
       { name: "Git", icon: "git.svg" },
-      { name: "GitHub", icon: "github.svg" },
+      { name: "GitHub", icon: "github.svg", darkInvert: true },
       { name: "VS Code", icon: "vscode.svg" },
       { name: "Figma", icon: "figma.svg" },
       { name: "Chrome DevTools", icon: "chrome.svg" },
@@ -38,37 +38,43 @@ const stackGroups = [
 ---
 
 <section id="skills" class="section">
-  <div class="container">
-    <div class="section__header">
-      <h2>Tools used in production.</h2>
-      <p class="section__note">
-        The languages, frameworks, and utilities behind the repositories above.
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <div class="section__kicker">Tech stack</div>
+        <h2 class="section__title">Tools in production</h2>
+      </div>
+      <p class="section__sub">
+        The languages, frameworks, and tools powering the projects above.
       </p>
     </div>
 
-    <dl class="stack-list set">
+    <div class="stack-groups">
       {
-        stackGroups.map((entry) => (
-          <div class="stack-row">
-            <dt class="stack-row__group">{entry.group}</dt>
-            <dd class="stack-row__items">
-              {entry.items.map((item) => (
-                <span class="stack-item">
+        stackGroups.map((group) => (
+          <div class="stack-card">
+            <div class="stack-card__head">{group.title}</div>
+            <ul class="stack-pills">
+              {group.items.map((item) => (
+                <li class="stack-pill">
                   <img
-                    class={item.icon === "bash.svg" ? "stack-icon--dark" : undefined}
+                    class:list={[
+                      item.darkInvert && "icon-dark-invert",
+                      item.lightInvert && "icon-light-invert",
+                    ]}
                     src={`/icons/${item.icon}`}
                     alt=""
-                    width="18"
-                    height="18"
+                    width="16"
+                    height="16"
                     loading="lazy"
                   />
                   <span>{item.name}</span>
-                </span>
+                </li>
               ))}
-            </dd>
+            </ul>
           </div>
         ))
       }
-    </dl>
+    </div>
   </div>
 </section>

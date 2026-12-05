@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = "hymndavinci, Frontend Web Developer",
-  description = "Bintang builds security checkers, AI gateways, financial web apps, and self-hosted tooling in TypeScript, React, and Next.js.",
+  title = "hymndavinci — Frontend & Full-Stack Developer",
+  description = "Bintang builds security checkers, AI routers, SME financial web apps, and self-hosted dashboards in TypeScript, React, and Next.js.",
 } = Astro.props;
 
 const siteUrl = "https://hymn-delta.vercel.app";
@@ -36,7 +36,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="lime">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +46,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -70,7 +70,7 @@ const jsonLd = {
     <meta name="author" content="hymndavinci" />
     <meta
       name="keywords"
-      content="hymndavinci, Bintang, Frontend Developer, Web Developer, TypeScript, React, Next.js, Astro, portfolio"
+      content="hymndavinci, Bintang, Frontend Developer, Full-Stack Developer, Design Systems, TypeScript, React, Next.js, Astro"
     />
 
     <meta property="og:title" content={title} />
@@ -85,6 +85,21 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          const mode = localStorage.getItem("hymn_mode");
+          const accent = localStorage.getItem("hymn_accent");
+          if (mode === "light" || mode === "dark") {
+            document.documentElement.dataset.mode = mode;
+          }
+          if (accent) {
+            document.documentElement.dataset.accent = accent;
+          }
+        } catch {}
+      })();
+    </script>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

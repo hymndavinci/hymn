@@ -1,76 +1,366 @@
 ---
-import Logo from "./logo.astro";
-import Menu from "./menu.astro";
-
 const navLinks = [
   { href: "#projects", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#skills", label: "Stack" },
-  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+
+const swatches = [
+  { id: "mono", label: "Monochrome", color: "#f5f7f8" },
+  { id: "coral", label: "Coral", color: "#f07b55" },
+  { id: "cobalt", label: "Periwinkle", color: "#6e8efb" },
+  { id: "lime", label: "Acid Lime", color: "#b8ff3b" },
+  { id: "amber", label: "Amber Gold", color: "#f8ca4d" },
+  { id: "orchid", label: "Orchid", color: "#c578c7" },
 ];
 ---
 
-<header id="topbar" data-scrolled="false" class="topbar">
-  <nav aria-label="Primary navigation" class="container topbar__inner">
-    <Logo />
+<header id="topbar" class="topbar">
+  <div class="wrap">
+    <div class="topbar__row">
+      <a href="#home" class="brand" aria-label="hymndavinci, back to top">
+        <span class="brand__badge" aria-hidden="true">HV</span>
+        <span class="brand__name">hymndavinci</span>
+      </a>
 
-    <div class="topbar__nav">
-      <ul class="topbar__links">
-        {
-          navLinks.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                data-nav-link={item.href.slice(1)}
-                class="topbar__link"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a href="#contact" class="btn btn--nav crop">Contact</a>
+      <div class="topbar__right">
+        <nav aria-label="Primary navigation">
+          <ul class="topbar__nav">
+            {
+              navLinks.map((item) => (
+                <li>
+                  <a href={item.href} data-nav-link={item.href.slice(1)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <span class="topbar__divider" aria-hidden="true"></span>
+
+        <div class="theme-bar">
+          <div class="swatches" role="group" aria-label="Accent color swatches">
+            {
+              swatches.map((sw) => (
+                <button
+                  type="button"
+                  class="swatch"
+                  data-accent-btn={sw.id}
+                  style={`--swatch-color: ${sw.color}`}
+                  aria-label={`Use ${sw.label} accent`}
+                  aria-pressed={sw.id === "lime" ? "true" : "false"}
+                />
+              ))
+            }
+          </div>
+
+          <span class="topbar__divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            id="mode-toggle"
+            class="icon-btn"
+            aria-label="Toggle light and dark mode"
+            title="Toggle light / dark mode"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="tokens-open"
+            class="icon-btn icon-btn--tokens"
+            aria-label="Inspect design tokens"
+            title="Inspect live CSS tokens"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path>
+              <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="shuffle-theme" class="pill-action">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+            </svg>
+            <span>Shuffle theme</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-open"
+            class="mobile-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
     </div>
 
-    <Menu navLinks={[...navLinks, { href: "#contact", label: "Contact" }]} />
-  </nav>
+    <div class="topbar__sub">
+      This portfolio is a living design system. Pick a swatch or drag the
+      components below.
+    </div>
+  </div>
 </header>
 
-<script>
-  const topbar = document.getElementById("topbar");
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+<!-- Mobile Drawer -->
+<div id="mobile-drawer" class="mobile-drawer" data-open="false" aria-hidden="true">
+  <button
+    type="button"
+    id="mobile-menu-close"
+    class="mobile-toggle mobile-drawer__close"
+  >
+    Close
+  </button>
+  <ul class="mobile-drawer__nav">
+    {
+      navLinks.map((item) => (
+        <li>
+          <a href={item.href} class="mobile-nav-link">
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="swatches" role="group" aria-label="Accent color swatches">
+    {
+      swatches.map((sw) => (
+        <button
+          type="button"
+          class="swatch"
+          data-accent-btn={sw.id}
+          style={`--swatch-color: ${sw.color}`}
+          aria-label={`Use ${sw.label} accent`}
+          aria-pressed={sw.id === "lime" ? "true" : "false"}
+        />
+      ))
+    }
+  </div>
+</div>
 
-  const updateScroll = () => {
-    if (!topbar) return;
-    topbar.dataset.scrolled = window.scrollY > 18 ? "true" : "false";
+<!-- Live Design Tokens Modal -->
+<div
+  id="tokens-modal"
+  class="modal-backdrop"
+  data-visible="false"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="tokens-modal-title"
+>
+  <div class="modal-box modal-box--tokens">
+    <button
+      type="button"
+      id="tokens-close"
+      class="modal-close"
+      aria-label="Close tokens inspector"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div>
+      <div class="section__kicker">Design tokens</div>
+      <h2 id="tokens-modal-title" class="work-card__title">
+        Active theme variables
+      </h2>
+    </div>
+
+    <pre id="tokens-code" class="tokens-pre"></pre>
+
+    <div class="hero__actions">
+      <button type="button" id="tokens-copy" class="btn btn--primary">
+        Copy CSS tokens
+      </button>
+      <button type="button" id="tokens-shuffle" class="btn">
+        Shuffle theme
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const accents = ["mono", "coral", "cobalt", "lime", "amber", "orchid"];
+  const root = document.documentElement;
+  const swatchBtns = document.querySelectorAll<HTMLButtonElement>("[data-accent-btn]");
+  const modeBtn = document.getElementById("mode-toggle");
+  const shuffleBtn = document.getElementById("shuffle-theme");
+  const tokensOpen = document.getElementById("tokens-open");
+  const tokensClose = document.getElementById("tokens-close");
+  const tokensModal = document.getElementById("tokens-modal");
+  const tokensCode = document.getElementById("tokens-code");
+  const tokensCopy = document.getElementById("tokens-copy");
+  const tokensShuffle = document.getElementById("tokens-shuffle");
+
+  const renderTokensPreview = () => {
+    if (!tokensCode) return;
+    const cs = getComputedStyle(root);
+    const mode = root.dataset.mode || "dark";
+    const accent = root.dataset.accent || "lime";
+    const lines = [
+      `/* mode: ${mode} · accent: ${accent} */`,
+      `:root {`,
+      `  --bg: ${cs.getPropertyValue("--bg").trim()};`,
+      `  --surface: ${cs.getPropertyValue("--surface").trim()};`,
+      `  --ink: ${cs.getPropertyValue("--ink").trim()};`,
+      `  --muted: ${cs.getPropertyValue("--muted").trim()};`,
+      `  --accent: ${cs.getPropertyValue("--accent").trim()};`,
+      `  --accent-ink: ${cs.getPropertyValue("--accent-ink").trim()};`,
+      `  --radius-card: ${cs.getPropertyValue("--radius-card").trim()};`,
+      `}`,
+    ];
+    tokensCode.textContent = lines.join("\n");
   };
 
-  updateScroll();
-  window.addEventListener("scroll", updateScroll, { passive: true });
+  const syncSwatches = () => {
+    const current = root.dataset.accent || "lime";
+    swatchBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.accentBtn === current));
+    });
+    renderTokensPreview();
+  };
 
-  const sections = Array.from(navLinks)
-    .map((el) => el.dataset.navLink)
-    .filter((id): id is string => Boolean(id))
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => Boolean(el));
+  const setAccent = (id: string) => {
+    root.dataset.accent = id;
+    try {
+      localStorage.setItem("hymn_accent", id);
+    } catch {}
+    syncSwatches();
+  };
 
-  if (sections.length > 0 && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const activeId = entry.target.id;
-          navLinks.forEach((link) => {
-            link.setAttribute(
-              "aria-current",
-              link.dataset.navLink === activeId ? "true" : "false"
-            );
-          });
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" }
-    );
-    sections.forEach((section) => observer.observe(section));
-  }
+  const toggleMode = () => {
+    const next = root.dataset.mode === "light" ? "dark" : "light";
+    root.dataset.mode = next;
+    try {
+      localStorage.setItem("hymn_mode", next);
+    } catch {}
+    renderTokensPreview();
+  };
+
+  const shuffleTheme = () => {
+    const current = root.dataset.accent || "lime";
+    const others = accents.filter((a) => a !== current);
+    const pick = others[Math.floor(Math.random() * others.length)];
+    setAccent(pick);
+  };
+
+  swatchBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.accentBtn) setAccent(btn.dataset.accentBtn);
+    });
+  });
+
+  modeBtn?.addEventListener("click", toggleMode);
+  shuffleBtn?.addEventListener("click", shuffleTheme);
+  tokensShuffle?.addEventListener("click", shuffleTheme);
+
+  const setTokensModal = (open: boolean) => {
+    if (!tokensModal) return;
+    if (open) renderTokensPreview();
+    tokensModal.setAttribute("data-visible", String(open));
+    tokensModal.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) tokensClose?.focus();
+    else tokensOpen?.focus();
+  };
+
+  tokensOpen?.addEventListener("click", () => setTokensModal(true));
+  tokensClose?.addEventListener("click", () => setTokensModal(false));
+  tokensModal?.addEventListener("click", (e) => {
+    if (e.target === tokensModal) setTokensModal(false);
+  });
+
+  tokensCopy?.addEventListener("click", async () => {
+    if (!tokensCode?.textContent) return;
+    try {
+      await navigator.clipboard.writeText(tokensCode.textContent);
+      tokensCopy.textContent = "Copied!";
+      setTimeout(() => {
+        tokensCopy.textContent = "Copy CSS tokens";
+      }, 1500);
+    } catch {}
+  });
+
+  // Mobile menu
+  const drawer = document.getElementById("mobile-drawer");
+  const mobileOpen = document.getElementById("mobile-menu-open");
+  const mobileClose = document.getElementById("mobile-menu-close");
+  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+  const setDrawer = (open: boolean) => {
+    if (!drawer || !mobileOpen) return;
+    drawer.setAttribute("data-open", String(open));
+    drawer.setAttribute("aria-hidden", String(!open));
+    mobileOpen.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  mobileOpen?.addEventListener("click", () => setDrawer(true));
+  mobileClose?.addEventListener("click", () => setDrawer(false));
+  mobileLinks.forEach((el) => el.addEventListener("click", () => setDrawer(false)));
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (tokensModal?.getAttribute("data-visible") === "true") setTokensModal(false);
+      if (drawer?.getAttribute("data-open") === "true") setDrawer(false);
+    }
+  });
+
+  syncSwatches();
 </script>

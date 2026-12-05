@@ -1,30 +1,27 @@
----
-import Logo from "./logo.astro";
----
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a href="#home" class="brand" aria-label="hymndavinci, back to top">
+      <span class="brand__badge" aria-hidden="true">HV</span>
+      <span class="brand__name">hymndavinci</span>
+    </a>
 
-<footer class="colophon">
-  <div class="container colophon__inner">
-    <Logo />
-
-    <ul class="colophon__links">
+    <ul class="footer__links">
       <li><a href="#home">Top</a></li>
       <li><a href="#projects">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Stack</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li>
         <a
           href="https://github.com/hymndavinci/hymn"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Source
+          Source ↗
         </a>
       </li>
     </ul>
 
-    <p class="colophon__note">
-      Set in Hedvig Letters Serif and Geist. Built with Astro.
-    </p>
+    <span>Built with Astro &amp; React.</span>
   </div>
 </footer>

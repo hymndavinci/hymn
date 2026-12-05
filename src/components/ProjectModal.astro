@@ -33,11 +33,11 @@ const {
   role="dialog"
   aria-modal="true"
   aria-labelledby={`modal-title-${id}`}
-  class="studio-modal"
+  class="modal-backdrop project-modal"
   id={`modal-${id}`}
 >
-  <div class="studio-modal__panel">
-    <div class="studio-modal__stage">
+  <div class="modal-box">
+    <div class="modal-stage">
       <Carousel
         client:visible
         images={carouselImages}
@@ -46,23 +46,21 @@ const {
       />
     </div>
 
-    <div class="studio-modal__body">
-      <div class="case-lead__body">
-        <h3 id={`modal-title-${id}`} class="case-lead__title">
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <h3 id={`modal-title-${id}`} class="work-card__title">
           {projectTitle}
         </h3>
-        <p class="case-lead__desc">{projectDescription}</p>
-
-        <ul class="tech-line" aria-label={`${projectTitle} technologies`}>
+        <p class="work-card__desc">{projectDescription}</p>
+        <ul class="work-card__tags" aria-label={`${projectTitle} technologies`}>
           {
             projectTechnologies.map((tech) => (
-              <li class="tech-line__item">
+              <li>
                 <img
-                  class="tech-line__icon"
                   src={`/icons/${tech.icon}.svg`}
                   alt=""
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
                   loading="lazy"
                 />
                 <span>{tech.name}</span>
@@ -72,7 +70,7 @@ const {
         </ul>
       </div>
 
-      <div class="project-actions">
+      <div class="hero__actions">
         {
           projectSite && (
             <a
@@ -81,7 +79,7 @@ const {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open live site
+              Live demo ↗
             </a>
           )
         }
@@ -93,7 +91,7 @@ const {
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub repository
+              GitHub ↗
             </a>
           )
         }
@@ -102,20 +100,17 @@ const {
 
     <button
       type="button"
-      aria-label={`Close ${projectTitle} preview`}
-      class="studio-modal__close close-modal-btn"
+      aria-label={`Close ${projectTitle} modal`}
+      class="modal-close close-modal-btn"
       data-target={`modal-${id}`}
     >
       <svg
-        width="18"
-        height="18"
-        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        stroke-width="2"
         aria-hidden="true"
       >
         <line x1="18" y1="6" x2="6" y2="18"></line>

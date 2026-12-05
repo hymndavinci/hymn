@@ -2,64 +2,66 @@
 import educationDegrees from "../data/education.json";
 ---
 
-<section id="about" class="section section--tinted">
-  <div class="container">
-    <div class="about-spread">
-      <div class="about-prose">
-        <h2>About Bintang.</h2>
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        <div class="section__kicker">About &amp; Education</div>
+        <h2 class="section__title">Who builds this</h2>
+      </div>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-copy">
         <p>
-          I study software and web development in Purwokerto and build frontend
-          and full-stack tools in TypeScript, React, Next.js, and Astro. My work
-          focuses on clear interfaces that solve specific everyday problems
-          without sign-up walls.
+          I’m Muhammad Bintang Kurniawan (<strong>hymndavinci</strong>), a
+          software and web development student based in Purwokerto, Indonesia. I
+          focus on building clean frontend systems and practical full-stack web
+          tools in TypeScript, React, Next.js, and Astro.
         </p>
         <p>
-          Recent projects cover security breach checks, multi-provider AI
-          routing, bookkeeping for Indonesian small merchants, and self-hosted
-          Node.js dashboards.
+          Most of my projects are built to work immediately with zero friction —
+          from anonymous security checkers and multi-provider AI gateways to
+          bookkeeping tools for Indonesian UMKM and self-hosted Node.js
+          dashboards.
         </p>
 
-        <div id="education" class="education-block">
-          <h3 class="education-block__title">Education</h3>
-          <ul class="education-list set">
-            {
-              educationDegrees.map((ed) => (
-                <li class="education-row">
-                  <div class="education-row__crest">
-                    <img
-                      src={`/education/${ed.educationPicture}`}
-                      alt={`${ed.educationCompany} crest`}
-                      width="44"
-                      height="44"
-                      loading="lazy"
-                    />
+        <ul id="education" class="edu-list">
+          {
+            educationDegrees.map((ed) => (
+              <li class="edu-item">
+                <div class="edu-item__logo">
+                  <img
+                    src={`/education/${ed.educationPicture}`}
+                    alt={`${ed.educationCompany} logo`}
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <div class="edu-item__title">{ed.educationTitle}</div>
+                  <div class="edu-item__sub">
+                    {ed.educationCompany} · {ed.educationType}
                   </div>
-                  <div>
-                    <div class="education-row__degree">{ed.educationTitle}</div>
-                    <div class="education-row__school">
-                      {ed.educationCompany}, {ed.educationType}
-                    </div>
-                  </div>
-                  <span class="education-row__time">{ed.educationTime}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
+                </div>
+                <span class="edu-item__time">{ed.educationTime}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
-      <figure class="portrait-figure sheet-figure">
-        <div class="portrait-frame crop crop--sheet">
-          <img
-            src="/furina.webp"
-            alt="Portrait of Muhammad Bintang Kurniawan"
-            width="380"
-            height="475"
-            loading="lazy"
-          />
-        </div>
-        <figcaption class="sheet-caption">
-          <span>Muhammad Bintang Kurniawan</span>
+      <figure class="portrait-card" style="margin:0;">
+        <img
+          src="/furina.webp"
+          alt="Portrait of Muhammad Bintang Kurniawan"
+          width="348"
+          height="435"
+          loading="lazy"
+        />
+        <figcaption class="portrait-card__meta">
+          <strong>Bintang Kurniawan</strong>
           <span>Purwokerto, ID</span>
         </figcaption>
       </figure>

@@ -33,33 +33,33 @@ const channels = [
 ];
 ---
 
-<section id="contact" class="contact-section">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-intro">
-        <h2>Write or inspect the code.</h2>
-        <p>
-          Available for frontend collaborations, freelance builds, and open
-          source discussions. Direct email or Telegram gets the quickest reply.
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="contact-layout">
+      <div>
+        <div class="section__kicker">Contact</div>
+        <h2 class="section__title">Let’s build something useful.</h2>
+        <p class="hero__bio" style="margin-top:16px;margin-bottom:24px;">
+          Open for frontend collaborations, freelance web builds, and open
+          source projects. Direct email or Telegram gets the fastest reply.
         </p>
-        <div class="project-actions">
-          <a href="mailto:hymndavinci@gmail.com" class="btn crop">
-            Send an email
-          </a>
-        </div>
+        <a href="mailto:hymndavinci@gmail.com" class="btn btn--primary">
+          <span>Send an email</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <ul class="contact-directory set">
+      <ul class="contact-list">
         {
           channels.map((ch) => (
-            <li class="contact-row">
+            <li>
               <a
                 href={ch.href}
                 target={ch.external ? "_blank" : undefined}
                 rel={ch.external ? "noopener noreferrer" : undefined}
               >
-                <span class="contact-row__label">{ch.label}</span>
-                <span class="contact-row__value">{ch.value}</span>
+                <span class="contact-list__label">{ch.label}</span>
+                <span class="contact-list__val">{ch.value}</span>
               </a>
             </li>
           ))
