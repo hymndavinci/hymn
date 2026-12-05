@@ -1,54 +1,35 @@
-<style>
-    li {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        overflow: hidden;
-    }
-
-    .contact-data {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.15rem;
-    }
-
-    li small {
-        color: var(--gray);
-        font-weight: 500;
-    }
-
-    li a {
-        font-weight: 700;
-        color: var(--text);
-        font-size: 1.15rem;
-        text-decoration: none;
-    }
-
-    li a:hover {
-        text-decoration: underline;
-        cursor: pointer;
-    }
-</style>
-<li class="link">
-    <svg
+<li>
+  <a
+    href="https://youtube.com/@hymndavinci"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group flex items-center gap-3.5 p-4 rounded-2xl border border-black/[0.08] dark:border-white/[0.09] bg-light-fondo-secondary dark:bg-dark-fondo-secondary hover:border-primary/40 dark:hover:border-primary-light/40 transition-colors"
+  >
+    <span
+      class="inline-flex items-center justify-center shrink-0 h-11 w-11 rounded-xl bg-[#ff0000]/10 text-[#e00000] dark:text-[#ff4d4d]"
+    >
+      <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="65"
-        height="65"
+        width="23"
+        height="23"
         viewBox="0 0 24 24"
-        fill="#ff0000"
-        ><path
-            d="M21.593 7.203a2.506 2.506 0 0 0-1.762-1.766C18.265 5.007 12 5 12 5s-6.264-.007-7.831.404a2.56 2.56 0 0 0-1.766 1.778c-.413 1.566-.417 4.814-.417 4.814s-.004 3.264.406 4.814c.23.857.905 1.534 1.763 1.765 1.582.43 7.83.437 7.83.437s6.265.007 7.831-.403a2.515 2.515 0 0 0 1.767-1.763c.414-1.565.417-4.812.417-4.812s.02-3.265-.407-4.831zM9.996 15.005l.005-6 5.207 3.005-5.212 2.995z"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M21.593 7.203a2.506 2.506 0 0 0-1.762-1.766C18.265 5.007 12 5 12 5s-6.264-.007-7.831.404a2.56 2.56 0 0 0-1.766 1.778c-.413 1.566-.417 4.814-.417 4.814s-.004 3.264.406 4.814c.23.857.905 1.534 1.763 1.765 1.582.43 7.83.437 7.83.437s6.265.007 7.831-.403a2.515 2.515 0 0 0 1.767-1.763c.414-1.565.417-4.812.417-4.812s.02-3.265-.407-4.831zM9.996 15.005l.005-6 5.207 3.005-5.212 2.995z"
         ></path>
-    </svg>
-    <div class="contact-data">
-        <small>My YouTube Channel:</small>
-        <a
-            href="https://youtube.com/@hymndavinci?si=Slr7L7UXqusUmg--"
-            target="_blank"
-            rel="noreferrer"
-        >
-            hymndavinci
-        </a>
-    </div>
+      </svg>
+    </span>
+    <span class="flex flex-col min-w-0">
+      <small class="text-xs font-medium text-light-gray-primary dark:text-dark-gray-primary">
+        YouTube
+      </small>
+      <span
+        class="font-bold text-[0.96rem] text-light-texto-primary dark:text-dark-texto-primary truncate group-hover:underline"
+      >
+        @hymndavinci
+      </span>
+    </span>
+  </a>
 </li>

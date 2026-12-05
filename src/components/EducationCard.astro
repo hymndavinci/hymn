@@ -1,80 +1,68 @@
 ---
+interface Props {
+  educationPicture: string;
+  educationTitle: string;
+  educationType?: string;
+  educationTime: string;
+  educationCompany: string;
+  educationLink?: string;
+}
+
 const {
-    id,
-    educationPicture,
-    educationTitle,
-    educationType,
-    educationTime,
-    educationCompany,
-    educationLink,
+  educationPicture,
+  educationTitle,
+  educationType,
+  educationTime,
+  educationCompany,
+  educationLink,
 } = Astro.props;
 ---
 
-<article class="flex gap-4 education-card">
-    <div
-        class="flex justify-center items-center bg-white object-contain rounded-3xl overflow-hidden aspect-square w-[90px] h-[90px] min-w-[90px] sm:w-[110px] sm:h-[110px] sm:min-w-[110px]"
-    >
-        <img
-            class="w-full h-auto"
-            src={`/education/${educationPicture}`}
-            alt={`Picture of ${educationTitle} degree`}
-            loading="lazy"
-        />
-    </div>
-    <div class="flex flex-col gap-3">
-        <div class="flex flex-col">
-            {
-                educationType && (
-                    <small class="text-[0.77rem] text-light-gray-primary dark:text-dark-gray-primary">
-                        {educationType}
-                    </small>
-                )
-            }
-            {
-                educationLink ? (
-                    <a
-                        href={educationLink}
-                        class="text-light-texto-primary dark:text-dark-texto-primary font-bold leading-[1.1] hover:underline"
-                        target="_blank"
-                    >
-                        <h1>
-                            {educationTitle}
-                            <svg
-                                class="inline text-light-gray-primary dark:text-dark-gray-primary"
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <polyline points="15 3 21 3 21 9" />
-                                <>
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                    <line x1="10" y1="14" x2="21" y2="3" />
-                                </>
-                            </svg>
-                        </h1>
-                    </a>
-                ) : (
-                    <h1 class="text-light-texto-primary dark:text-dark-texto-primary font-bold leading-[1.1]">
-                        {educationTitle}
-                    </h1>
-                )
-            }
-        </div>
-        <div class="flex flex-col">
-            <span
-                class="text-[0.9rem] text-light-gray-primary dark:text-dark-gray-primary"
-                >{educationTime}</span
-            >
-            <span
-                class="text-[0.9rem] text-light-texto-secondary dark:text-dark-texto-secondary leading-[1.1]"
-                >{educationCompany}</span
-            >
-        </div>
-    </div>
+<article
+  class="flex items-center gap-4 p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.09] bg-light-fondo-secondary dark:bg-dark-fondo-secondary education-card"
+>
+  <div
+    class="flex justify-center items-center bg-white rounded-xl overflow-hidden shrink-0 w-[76px] h-[76px] sm:w-[88px] sm:h-[88px] p-2 border border-black/[0.06]"
+  >
+    <img
+      class="w-full h-full object-contain"
+      src={`/education/${educationPicture}`}
+      alt={`${educationCompany} logo`}
+      width="88"
+      height="88"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="flex flex-col gap-1.5 min-w-0">
+    {
+      educationType && (
+        <span class="text-xs font-semibold text-primary dark:text-primary-light">
+          {educationType}
+        </span>
+      )
+    }
+    {
+      educationLink ? (
+        <a
+          href={educationLink}
+          class="text-light-texto-primary dark:text-dark-texto-primary font-bold text-[1.05rem] leading-snug hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <h3>{educationTitle}</h3>
+        </a>
+      ) : (
+        <h3 class="text-light-texto-primary dark:text-dark-texto-primary font-bold text-[1.05rem] leading-snug">
+          {educationTitle}
+        </h3>
+      )
+    }
+    <p class="text-sm text-light-texto-secondary dark:text-dark-texto-secondary leading-snug">
+      {educationCompany}
+    </p>
+    <span class="tabular-nums text-xs text-light-gray-primary dark:text-dark-gray-primary">
+      {educationTime}
+    </span>
+  </div>
 </article>

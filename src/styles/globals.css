@@ -1,90 +1,175 @@
 @font-face {
-  src: url("/fonts/satoshi/Satoshi-Variable.ttf");
-  font-family: Satoshi;
+  src: url("/fonts/satoshi/Satoshi-Variable.ttf") format("truetype");
+  font-family: "Satoshi";
   font-weight: 300 900;
+  font-display: swap;
 }
 
 :root {
-  --background: #fafbfc;
-  --background_2: #fff;
-  --text: #111;
-  --text_2: #252525;
-  --gray: #6a6a6a;
-  --gray_2: #bbb;
+  --background: #f8f9fb;
+  --background-2: #ffffff;
+  --text: #121417;
+  --text-2: #3c424d;
+  --gray: #565e6c;
+  --border: rgba(18, 20, 23, 0.09);
+  --surface-tint: rgba(18, 20, 23, 0.035);
+  --surface-hover: rgba(0, 111, 255, 0.06);
   --primary: #006fff;
-  --primary_2: #197dff;
-  --secondary: #1c1c1c;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  --primary-text: #0058cc;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
   font-family: "Satoshi", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, Oxygen, Cantarell, "Open Sans", "Helvetica Neue",
     sans-serif;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
-body.dark {
-  --background: #0a0a0a;
-  --background_2: #181818;
-  --text: #f3f3f3;
-  --text_2: #cdcdcd;
-  --gray: #999;
-  --gray_2: #555;
+html.dark {
+  --background: #0e1014;
+  --background-2: #161920;
+  --text: #f2f4f8;
+  --text-2: #c5ccd6;
+  --gray: #949eae;
+  --border: rgba(242, 244, 248, 0.09);
+  --surface-tint: rgba(242, 244, 248, 0.04);
+  --surface-hover: rgba(61, 148, 255, 0.1);
   --primary: #006fff;
-  --primary_2: #197dff;
-  --secondary: #fff;
+  --primary-text: #4da0ff;
+
+  color-scheme: dark;
 }
 
-@keyframes hi {
-  0% {
-    transform: rotate(0deg);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  caret-color: var(--primary);
+}
+
+/* Branded browser surfaces */
+::selection {
+  background-color: rgba(0, 111, 255, 0.22);
+  color: var(--text);
+}
+
+html.dark ::selection {
+  background-color: rgba(61, 148, 255, 0.32);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 158, 174, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 158, 174, 0.55);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky topbar scrolled state */
+#topbar {
+  transition: background-color 240ms var(--ease-out-expo),
+    border-color 240ms var(--ease-out-expo),
+    backdrop-filter 240ms var(--ease-out-expo);
+  border-bottom: 1px solid transparent;
+}
+
+#topbar[data-scrolled="true"] {
+  background-color: rgba(248, 249, 251, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+}
+
+html.dark #topbar[data-scrolled="true"] {
+  background-color: rgba(14, 16, 20, 0.82);
+}
+
+/* Hero entrance — starts visible by default, subtle progressive polish */
+@keyframes heroSettle {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
   }
-  10% {
-    transform: rotate(14deg);
-  }
-  20% {
-    transform: rotate(-8deg);
-  }
-  30% {
-    transform: rotate(14deg);
-  }
-  40% {
-    transform: rotate(-4deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  60% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(0deg);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.hi {
-  animation: hi 1.5s linear -0.5s infinite;
-  display: inline-block;
-  transform-origin: 70% 70%;
-  position: relative;
+.hero-enter {
+  animation: heroSettle 560ms var(--ease-out-expo) both;
 }
 
-.gradient {
-  background: var(--primary);
-  background: -webkit-linear-gradient(to bottom, var(--primary), #0058cc);
-  background: linear-gradient(to bottom, var(--primary), #0058cc);
+.hero-enter-delay-1 {
+  animation-delay: 70ms;
 }
 
-@media (prefers-reduced-motion) {
-  .hi {
-    animation: none;
-  }
-
-  :root {
-    scroll-behavior: auto;
-  }
+.hero-enter-delay-2 {
+  animation-delay: 140ms;
 }
 
+/* Project preview modal authored motion */
+.modal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out-expo),
+    visibility 220ms var(--ease-out-expo);
+}
+
+.modal[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+  transition: transform 320ms var(--ease-out-expo),
+    opacity 260ms var(--ease-out-expo);
+}
+
+.modal[data-visible="true"] .modal-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Carousel scrollbar hide */
 .carousel-viewport {
   scrollbar-width: none;
 }
@@ -93,15 +178,24 @@ body.dark {
   display: none;
 }
 
-img,
-svg {
-  pointer-events: none;
-}
+/* Reduced motion respects user preference while preserving state feedback */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
 
-.accordion {
-  transition: max-height 0.5s ease-in-out;
-}
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+  }
 
-.max-h-accordion-expanded {
-  max-height: 2000px;
+  .modal-panel {
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+
+  .modal[data-visible="true"] .modal-panel {
+    transform: none;
+  }
 }

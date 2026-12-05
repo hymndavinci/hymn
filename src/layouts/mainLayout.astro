@@ -1,11 +1,48 @@
 ---
-const { title } = Astro.props;
 import "../styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "hymndavinci — Frontend Web Developer",
+  description = "Bintang (hymndavinci) is an aspiring Frontend Developer focused on building clean, responsive, and user-centric web experiences.",
+} = Astro.props;
+
+const siteUrl = "https://hymndavinci.dev";
+const ogImageUrl = `${siteUrl}/ogp.webp`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateCreated: "2024-10-20T00:00:00+07:00",
+  mainEntity: {
+    "@type": "Person",
+    name: "Bintang (hymndavinci)",
+    alternateName: "hymndavinci",
+    description: "Frontend Web Developer",
+    image: `${siteUrl}/furina.webp`,
+    url: siteUrl,
+    sameAs: [
+      "https://www.youtube.com/@hymndavinci",
+      "https://www.tiktok.com/@hymndavinci",
+      "https://github.com/hymndavinci",
+      "https://t.me/cahay4ngkasa",
+    ],
+  },
+};
 ---
 
-<html lang="en" class="dark">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+
     <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
     <link
       rel="icon"
@@ -20,63 +57,54 @@ import "../styles/globals.css";
       sizes="180x180"
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={`${siteUrl}/`} />
+
+    <meta name="description" content={description} />
+    <meta name="author" content="hymndavinci" />
     <meta
-      name="description"
-      content="hymndavinci is an seasoned Web Developer specializing in Android development."
+      name="keywords"
+      content="hymndavinci, Bintang, Frontend Developer, Web Developer, HTML, CSS, JavaScript, Astro, Tailwind CSS, portfolio"
     />
-    <meta
-      name="author"
-      content="hymndavinci />
-        <meta
-            name="
-      keywords"
-      content="hymndavinci, Rem01, Web Developer, Mobile, Kotlin, Android Studio, web development, mobile development, Android development"
-    />
-    <meta property="og:title" content="hymndavinci - Web Developer" />
-    <meta property="og:url" content="https://hymndavinci.dev/" />
-    <meta property="og:image" content="/ogp.webp" />
-    <meta
-      property="og:description"
-      content="hymndavinci is an seasoned Web Developer specializing in Android development."
-    />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:url" content={`${siteUrl}/`} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="hymndavinci - Web Developer" />
+    <meta property="og:site_name" content="hymndavinci" />
     <meta property="og:locale" content="en_US" />
-    <link rel="canonical" href="https://hymndavinci.dev/" />
-    <title>{title}</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "dateCreated": "2024-10-20T00:00:00+07:00",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "hymndavinci",
-          "description": "Web Developer",
-          "image": "https://hymndavinci.dev/furina.webp",
-          "sameAs": [
-            "https://www.youtube.com/@hymndavinci",
-            "https://www.tiktok.com/@hymndavinci",
-            "https://www.github.com/hymndavinci",
-            "https://www.t.me/hymndavinci"
-          ]
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          const isDark = saved ? saved === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          document.documentElement.classList.add("dark");
         }
-      }
+      })();
     </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="bg-light-fondo-primary dark:bg-dark-fondo-primary">
+  <body
+    class="bg-light-fondo-primary dark:bg-dark-fondo-primary text-light-texto-primary dark:text-dark-texto-primary antialiased transition-colors duration-200"
+  >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold"
+    >
+      Skip to content
+    </a>
     <slot />
-    <script>
-      const darkThemeMq = window.matchMedia("(prefers-color-scheme: dark)");
-      if (darkThemeMq.matches) {
-        document.body.classList.add("dark");
-        document.documentElement.classList.add("dark");
-      } else {
-        document.body.classList.remove("dark");
-        document.documentElement.classList.remove("dark");
-      }
-    </script>
   </body>
 </html>

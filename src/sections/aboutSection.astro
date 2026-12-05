@@ -1,27 +1,45 @@
 <section
-  class="flex flex-col-reverse sm:flex-row pt-24 pb-20 items-center gap-16"
+  id="about"
+  class="flex flex-col-reverse md:flex-row pt-20 pb-16 items-start md:items-center justify-between gap-10 md:gap-14"
 >
-  <article class="flex flex-col gap-14">
-    <h1
-      class="font-black text-light-texto-primary dark:text-dark-texto-primary text-[2.5rem]"
+  <article class="flex flex-col gap-6 flex-1">
+    <h2
+      class="font-black tracking-[-0.025em] text-light-texto-primary dark:text-dark-texto-primary text-3xl sm:text-[2.25rem]"
     >
-      About me<span class="text-primary">.</span>
-    </h1>
+      About me<span class="text-primary dark:text-primary-light">.</span>
+    </h2>
     <div
-      class="flex flex-col gap-4 text-[1.1rem] sm:text-base text-light-texto-secondary dark:text-dark-texto-secondary"
+      class="flex flex-col gap-4 max-w-[60ch] text-[1.02rem] leading-[1.72] text-light-texto-secondary dark:text-dark-texto-secondary"
     >
       <p>
-        I am an aspiring Frontend Developer with a deep passion for crafting engaging, responsive, and user-centric web experiences. With a solid foundation in HTML, CSS, and JavaScript, I am actively developing my skills in modern frontend frameworks such as React and Vue.js. I’m dedicated to translating design concepts into clean, functional interfaces that elevate user interaction and accessibility.
+        I am an aspiring Frontend Developer with a deep passion for crafting
+        engaging, responsive, and user-centric web experiences. With a solid
+        foundation in HTML, CSS, and JavaScript, I am actively developing my
+        skills in modern frontend frameworks such as React and Vue.js. I'm
+        dedicated to translating design concepts into clean, functional
+        interfaces that elevate user interaction and accessibility.
       </p>
       <p>
-        Looking ahead, I am eager to continue refining my expertise in web development, with a strong focus on creating intuitive, dynamic, and high-performance applications. I am committed to continuous learning, staying up to date with emerging technologies, and contributing meaningfully to forward-thinking projects that push the boundaries of frontend development.
+        Looking ahead, I am eager to continue refining my expertise in web
+        development, with a strong focus on creating intuitive, dynamic, and
+        high-performance applications. I am committed to continuous learning,
+        staying up to date with emerging technologies, and contributing
+        meaningfully to forward-thinking projects that push the boundaries of
+        frontend development.
       </p>
     </div>
   </article>
-  <img
-    class="rounded-full h-[170px] w-[170px] sm:w-[200px] sm:h-[200px]"
-    src="/furina.webp"
-    alt="hymndavinci - Web Developer"
-    loading="lazy"
-  />
+
+  <div
+    class="shrink-0 rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] bg-light-fondo-secondary dark:bg-dark-fondo-secondary w-[176px] h-[176px] sm:w-[210px] sm:h-[210px]"
+  >
+    <img
+      class="w-full h-full object-cover object-top"
+      src="/furina.webp"
+      alt="Portrait of Bintang (hymndavinci)"
+      width="210"
+      height="210"
+      loading="lazy"
+    />
+  </div>
 </section>

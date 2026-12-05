@@ -1,80 +1,65 @@
 [
   {
-    "id": "okm",
-    "carouselImages": ["loginpage.webp"],
-    "projectRepo": "https://github.com/hymndavinci/login-page.git",
-    "projectTitle": "Login Page",
-    "projectSlogan": "The Exclusive Template",
-    "projectDescription": "The Login Page template provides a clean, user-friendly interface designed for quick and secure user authentication. With fields for entering email or username and password, along with a prominent login button, it ensures a smooth login experience.",
+    "id": "hymnguard",
+    "carouselImages": ["preview.webp"],
+    "projectRepo": "https://github.com/hymndavinci/hymnguard",
+    "projectSite": "https://hymnguard.vercel.app",
+    "projectTitle": "HymnGuard",
+    "projectSlogan": "Universal Security Exposure Checker",
+    "projectDescription": "A free, privacy-first security exposure checker covering 10 check types — passwords, usernames (256+ sites), emails, domains, IP addresses, phone numbers, file hashes, URLs, images, and crypto wallets. Works anonymously with zero server storage, with optional accounts for saved history, breach monitoring, and BYOK API keys.",
     "projectTechnologies": [
-      {
-        "name": "HTML",
-        "icon": "html"
-      },
-      {
-        "name": "CSS",
-        "icon": "css"
-      },
-      {
-        "name": "Javascript",
-        "icon": "javascript"
-      },
-      {
-        "name": "Bootstrap 5",
-        "icon": "bootstrap"
-      }
+      { "name": "Next.js 16", "icon": "nextjs" },
+      { "name": "React 19", "icon": "react" },
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "Tailwind CSS", "icon": "tailwind" },
+      { "name": "PostgreSQL", "icon": "postgresql" }
     ]
   },
   {
-    "id": "okm1",
-    "carouselImages": ["image.png"],
-    "projectRepo": "https://github.com/hymndavinci/poertoe.git",
-    "projectTitle": "Portofolio",
-    "projectSlogan": "The Personal Brand",
-    "projectDescription": "A portfolio landing page is a personal or professional web page designed to showcase an individual’s skills, experience, and creative work. It typically features a clean and organized layout with sections for project highlights, a short bio or introduction, technical or creative skills, and contact information.",
+    "id": "hymn-router",
+    "carouselImages": ["preview.webp"],
+    "projectRepo": "https://github.com/hymndavinci/hymn-router",
+    "projectSite": "https://hymnrouter.my.id",
+    "projectTitle": "Hymn Router",
+    "projectSlogan": "Free OpenAI-Compatible AI Gateway",
+    "projectDescription": "An OpenAI-compatible AI router unifying 9 free LLM providers behind a single zero-cost API. Features automatic fallback across providers on rate limits or timeouts, keyless instant chat access, API key management, and live provider status monitoring.",
     "projectTechnologies": [
-      {
-        "name": "HTML",
-        "icon": "html"
-      },
-      {
-        "name": "CSS",
-        "icon": "css"
-      },
-      {
-        "name": "Javascript",
-        "icon": "javascript"
-      },
-      {
-        "name": "Bootstrap 5",
-        "icon": "bootstrap"
-      }
+      { "name": "Next.js 16", "icon": "nextjs" },
+      { "name": "React 19", "icon": "react" },
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "Tailwind CSS", "icon": "tailwind" },
+      { "name": "PostgreSQL", "icon": "postgresql" }
     ]
   },
   {
-    "id": "okm2",
-    "carouselImages": ["image.png"],
-    "projectRepo": "https://github.com/hymndavinci/landing-dahayu.git",
-    "projectTitle": "Landing Page",
-    "projectSlogan": "The Creative Showcase",
-    "projectDescription": "A Discord landing page is a focused web page designed to introduce users to a specific Discord server or community, highlighting its purpose, features, and benefits. It typically includes a brief description of what the server offers—such as gaming discussions, study groups, tech support, or fan communities—along with engaging visuals, server rules or guidelines, and a clear invitation link to join.",
+    "id": "kasir-pintar",
+    "carouselImages": ["preview.webp"],
+    "projectRepo": "https://github.com/hymndavinci/Kasir-Pintar",
+    "projectSite": "https://kasir-pintar-sigma.vercel.app",
+    "projectTitle": "KasirPintar AI",
+    "projectSlogan": "AI Financial Assistant for SMEs",
+    "projectDescription": "An AI-powered financial assistant built for Indonesian SMEs (UMKM) to record transactions, scan receipts, visualize cashflow, export reports, and get instant business insights powered by Gemini 2.5 Flash — free and usable without sign-up.",
     "projectTechnologies": [
-      {
-        "name": "HTML",
-        "icon": "html"
-      },
-      {
-        "name": "CSS",
-        "icon": "css"
-      },
-      {
-        "name": "Javascript",
-        "icon": "javascript"
-      },
-      {
-        "name": "Bootstrap 5",
-        "icon": "bootstrap"
-      }
+      { "name": "Next.js 15", "icon": "nextjs" },
+      { "name": "React 19", "icon": "react" },
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "Tailwind CSS", "icon": "tailwind" },
+      { "name": "Gemini AI", "icon": "gemini" }
+    ]
+  },
+  {
+    "id": "bunnyjellycat",
+    "carouselImages": ["preview.webp"],
+    "projectRepo": "https://github.com/hymndavinci/rpc-v2",
+    "projectTitle": "bunnyjellycat",
+    "projectSlogan": "4-in-1 Self-Hosted Automation Suite",
+    "projectDescription": "A self-hosted 4-in-1 Node.js multi-account Discord automation suite featuring a React 19 + Express 5 web control dashboard, Rich Presence Studio, embedded FFmpeg & Playwright media processing worker, Lavalink v4 music playback, multi-track voice recorder, and Go Live streaming.",
+    "projectTechnologies": [
+      { "name": "React 19", "icon": "react" },
+      { "name": "TypeScript", "icon": "typescript" },
+      { "name": "Node.js", "icon": "node" },
+      { "name": "Express 5", "icon": "express" },
+      { "name": "Tailwind CSS", "icon": "tailwind" }
     ]
   }
 ]
