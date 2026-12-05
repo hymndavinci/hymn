@@ -1,38 +1,74 @@
 ---
-import skills from "../data/skills.json";
-import "../styles/skills-section.css";
+const stackGroups = [
+  {
+    group: "Languages and UI",
+    items: [
+      { name: "TypeScript", icon: "typescript.svg" },
+      { name: "JavaScript", icon: "javascript.svg" },
+      { name: "React", icon: "react.svg" },
+      { name: "Next.js", icon: "nextjs.svg" },
+      { name: "Astro", icon: "astro.svg" },
+      { name: "Tailwind CSS", icon: "tailwind.svg" },
+      { name: "HTML", icon: "html.svg" },
+      { name: "CSS", icon: "css.svg" },
+    ],
+  },
+  {
+    group: "Runtime and data",
+    items: [
+      { name: "Node.js", icon: "node.svg" },
+      { name: "Express", icon: "express.svg" },
+      { name: "PostgreSQL", icon: "postgresql.svg" },
+      { name: "Python", icon: "python.svg" },
+      { name: "Bash", icon: "bash.svg" },
+    ],
+  },
+  {
+    group: "Workflow and tools",
+    items: [
+      { name: "Git", icon: "git.svg" },
+      { name: "GitHub", icon: "github.svg" },
+      { name: "VS Code", icon: "vscode.svg" },
+      { name: "Figma", icon: "figma.svg" },
+      { name: "Chrome DevTools", icon: "chrome.svg" },
+      { name: "npm", icon: "npm.svg" },
+    ],
+  },
+];
 ---
 
-<section id="skills" class="flex flex-col pt-20 pb-16 gap-8">
-  <div class="flex flex-col gap-2">
-    <h2
-      class="font-black tracking-[-0.025em] text-light-texto-primary dark:text-dark-texto-primary text-3xl sm:text-[2.25rem]"
-    >
-      Skills<span class="text-primary dark:text-primary-light">.</span>
-    </h2>
-    <p class="text-[0.98rem] text-light-gray-primary dark:text-dark-gray-primary">
-      Technologies and tools I work with
-    </p>
-  </div>
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2>Tools used in production.</h2>
+      <p class="section__note">
+        The languages, frameworks, and utilities behind the repositories above.
+      </p>
+    </div>
 
-  <ul class="skills-grid">
-    {
-      skills.map((skill) => (
-        <li class="skill-tile">
-          <img
-            class:list={[
-              "skill-icon",
-              skill.skillPicture === "github.svg" && "dark:invert dark:brightness-110",
-            ]}
-            src={`/icons/${skill.skillPicture}`}
-            alt=""
-            width="30"
-            height="30"
-            loading="lazy"
-          />
-          <span class="skill-label">{skill.skillName}</span>
-        </li>
-      ))
-    }
-  </ul>
+    <dl class="stack-list set">
+      {
+        stackGroups.map((entry) => (
+          <div class="stack-row">
+            <dt class="stack-row__group">{entry.group}</dt>
+            <dd class="stack-row__items">
+              {entry.items.map((item) => (
+                <span class="stack-item">
+                  <img
+                    class={item.icon === "bash.svg" ? "stack-icon--dark" : undefined}
+                    src={`/icons/${item.icon}`}
+                    alt=""
+                    width="18"
+                    height="18"
+                    loading="lazy"
+                  />
+                  <span>{item.name}</span>
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </section>

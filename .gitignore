@@ -21,3 +21,4 @@ pnpm-debug.log*
 # editors & local tools
 .vscode
 .impeccable/
+.hallmark/

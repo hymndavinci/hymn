@@ -1,44 +1,39 @@
 ---
 import Logo from "./logo.astro";
 import Menu from "./menu.astro";
-import ThemeToggle from "./themeToggle.astro";
 
 const navLinks = [
+  { href: "#projects", label: "Work" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Stack" },
   { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
 ];
 ---
 
-<header id="topbar" data-scrolled="false" class="sticky top-0 z-40 w-full">
-  <nav
-    aria-label="Primary navigation"
-    class="flex justify-between items-center h-16 w-[calc(100%-2.5rem)] max-w-[920px] mx-auto"
-  >
+<header id="topbar" data-scrolled="false" class="topbar">
+  <nav aria-label="Primary navigation" class="container topbar__inner">
     <Logo />
 
-    <ul class="hidden md:flex items-center gap-1">
-      {
-        navLinks.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              data-nav-link={item.href.slice(1)}
-              class="nav-link px-3 py-1.5 rounded-lg text-[0.9rem] font-medium text-light-gray-primary dark:text-dark-gray-primary hover:text-light-texto-primary dark:hover:text-dark-texto-primary hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <div class="flex items-center gap-1.5">
-      <ThemeToggle />
-      <Menu navLinks={navLinks} />
+    <div class="topbar__nav">
+      <ul class="topbar__links">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.href.slice(1)}
+                class="topbar__link"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="#contact" class="btn btn--nav crop">Contact</a>
     </div>
+
+    <Menu navLinks={[...navLinks, { href: "#contact", label: "Contact" }]} />
   </nav>
 </header>
 
@@ -48,17 +43,15 @@ const navLinks = [
 
   const updateScroll = () => {
     if (!topbar) return;
-    topbar.dataset.scrolled = window.scrollY > 24 ? "true" : "false";
+    topbar.dataset.scrolled = window.scrollY > 18 ? "true" : "false";
   };
 
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
 
-  const sectionIds = Array.from(navLinks)
+  const sections = Array.from(navLinks)
     .map((el) => el.dataset.navLink)
-    .filter((id): id is string => Boolean(id));
-
-  const sections = sectionIds
+    .filter((id): id is string => Boolean(id))
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
 
@@ -69,18 +62,15 @@ const navLinks = [
           if (!entry.isIntersecting) return;
           const activeId = entry.target.id;
           navLinks.forEach((link) => {
-            const isActive = link.dataset.navLink === activeId;
-            link.setAttribute("aria-current", isActive ? "true" : "false");
-            link.classList.toggle("text-light-texto-primary", isActive);
-            link.classList.toggle("dark:text-dark-texto-primary", isActive);
-            link.classList.toggle("bg-black/[0.05]", isActive);
-            link.classList.toggle("dark:bg-white/[0.08]", isActive);
+            link.setAttribute(
+              "aria-current",
+              link.dataset.navLink === activeId ? "true" : "false"
+            );
           });
         });
       },
-      { rootMargin: "-35% 0px -55% 0px" }
+      { rootMargin: "-30% 0px -55% 0px" }
     );
-
     sections.forEach((section) => observer.observe(section));
   }
 </script>

@@ -11,100 +11,71 @@ interface Props {
 const { navLinks } = Astro.props;
 ---
 
-<div class="md:hidden" id="topbar-menu-container">
+<button
+  type="button"
+  id="topbar-menu-button"
+  class="menu-toggle"
+  aria-expanded="false"
+  aria-controls="topbar-menu"
+  aria-label="Open navigation menu"
+>
+  Menu
+</button>
+
+<div
+  id="topbar-menu"
+  data-open="false"
+  aria-hidden="true"
+  class="mobile-drawer proof-ground"
+>
   <button
     type="button"
-    data-active="false"
-    aria-expanded="false"
-    aria-controls="topbar-menu"
-    aria-label="Open navigation menu"
-    id="topbar-menu-button"
-    class="group relative z-[51] inline-flex items-center justify-center h-9 w-9 rounded-lg text-light-gray-primary dark:text-dark-gray-primary hover:bg-black/[0.05] dark:hover:bg-white/[0.07] hover:text-light-texto-primary dark:hover:text-dark-texto-primary transition-colors"
+    id="topbar-menu-close"
+    class="btn btn--nav mobile-drawer__close"
+    aria-label="Close navigation menu"
   >
-    <svg
-      class="group-data-[active=true]:hidden"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 6h16M4 12h16M4 18h10"></path>
-    </svg>
-    <svg
-      class="hidden group-data-[active=true]:block"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18M6 6l12 12"></path>
-    </svg>
+    Close
   </button>
 
-  <div
-    id="topbar-menu"
-    data-active="false"
-    aria-hidden="true"
-    class="fixed inset-0 z-50 flex flex-col justify-center px-8 bg-light-fondo-secondary/95 dark:bg-dark-fondo-primary/95 backdrop-blur-md opacity-0 pointer-events-none translate-y-[-8px] transition-all duration-200 ease-out-expo data-[active=true]:opacity-100 data-[active=true]:pointer-events-auto data-[active=true]:translate-y-0"
-  >
-    <ul class="flex flex-col gap-2">
-      {
-        navLinks.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="menu-item block py-3 text-3xl font-extrabold tracking-[-0.025em] text-light-gray-primary dark:text-dark-gray-primary hover:text-light-texto-primary dark:hover:text-dark-texto-primary transition-colors"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+  <ul class="mobile-drawer__list">
+    {
+      navLinks.map((item) => (
+        <li>
+          <a href={item.href} class="menu-item">
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </div>
 
 <script>
   const menu = document.getElementById("topbar-menu");
-  const menuBtn = document.getElementById("topbar-menu-button");
-  const menuItems = document.querySelectorAll(".menu-item");
+  const openBtn = document.getElementById("topbar-menu-button");
+  const closeBtn = document.getElementById("topbar-menu-close");
+  const items = document.querySelectorAll(".menu-item");
 
   const setOpen = (open: boolean) => {
-    if (!menu || !menuBtn) return;
-    menuBtn.setAttribute("data-active", String(open));
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute(
-      "aria-label",
-      open ? "Close navigation menu" : "Open navigation menu"
-    );
-    menu.setAttribute("data-active", String(open));
+    if (!menu || !openBtn) return;
+    menu.setAttribute("data-open", String(open));
     menu.setAttribute("aria-hidden", String(!open));
+    openBtn.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      closeBtn?.focus();
+    } else {
+      openBtn.focus();
+    }
   };
 
-  menuBtn?.addEventListener("click", () => {
-    const isOpen = menuBtn.getAttribute("data-active") === "true";
-    setOpen(!isOpen);
-  });
-
-  menuItems.forEach((item) => {
-    item.addEventListener("click", () => setOpen(false));
-  });
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  items.forEach((el) => el.addEventListener("click", () => setOpen(false)));
 
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuBtn?.getAttribute("data-active") === "true") {
+    if (event.key === "Escape" && menu?.getAttribute("data-open") === "true") {
       setOpen(false);
-      menuBtn.focus();
     }
   });
 </script>

@@ -18,126 +18,78 @@ export const Carousel = ({ images = [], path = "", title = "Project" }) => {
           }
         });
       },
-      {
-        root: viewport,
-        rootMargin: "0px",
-        threshold: 0.6,
-      }
+      { root: viewport, threshold: 0.6 }
     );
 
     Array.from(viewport.children).forEach((child) => observer.observe(child));
-
     return () => observer.disconnect();
   }, [images.length]);
 
   const goToSlide = (targetIndex) => {
-    if (!carouselRef.current || !containerRef.current || images.length <= 1) return;
+    if (!carouselRef.current || !containerRef.current || images.length <= 1) {
+      return;
+    }
     const bounded = (targetIndex + images.length) % images.length;
-    const containerWidth = containerRef.current.clientWidth;
-    carouselRef.current.scrollTo({
-      left: bounded * containerWidth,
-      behavior: "smooth",
-    });
+    const width = containerRef.current.clientWidth;
+    carouselRef.current.scrollTo({ left: bounded * width, behavior: "smooth" });
     setCurrentSlide(bounded);
   };
 
-  const hasMultiple = images.length > 1;
-
   return (
-    <div
-      className="relative flex justify-center items-center w-full bg-[#090a0d] overflow-hidden"
-      ref={containerRef}
-    >
-      <ul
-        className="carousel-viewport flex w-full h-full scroll-smooth snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
-        ref={carouselRef}
-      >
+    <div ref={containerRef} style={{ width: "100%", position: "relative" }}>
+      <ul className="carousel-viewport" ref={carouselRef}>
         {images.map((image, index) => (
-          <li
-            className="flex-shrink-0 flex-grow-0 snap-start snap-always w-full flex items-center justify-center"
-            key={image}
-            data-index={index}
-          >
+          <li className="carousel-slide" key={image} data-index={index}>
             <img
-              className="w-full h-full aspect-video object-contain bg-[#090a0d]"
               src={`/projects/${path}/${image}`}
-              alt={`${title} screenshot ${index + 1}`}
+              alt={`${title} screen ${index + 1}`}
+              width="1280"
+              height="720"
               loading="lazy"
             />
           </li>
         ))}
       </ul>
 
-      {hasMultiple && (
+      {images.length > 1 && (
         <>
           <button
             type="button"
+            className="carousel-ctrl carousel-ctrl--prev"
             aria-label="Previous screenshot"
-            className="absolute left-3 inline-flex justify-center items-center h-9 w-9 rounded-full text-white bg-black/60 hover:bg-black/80 transition-colors"
             onClick={() => goToSlide(currentSlide - 1)}
           >
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2.2"
-              stroke="currentColor"
-              height="16"
               width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
               aria-hidden="true"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15.75 19.5L8.25 12l7.5-7.5"
-              />
+              <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
 
           <button
             type="button"
+            className="carousel-ctrl carousel-ctrl--next"
             aria-label="Next screenshot"
-            className="absolute right-3 inline-flex justify-center items-center h-9 w-9 rounded-full text-white bg-black/60 hover:bg-black/80 transition-colors"
             onClick={() => goToSlide(currentSlide + 1)}
           >
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2.2"
-              stroke="currentColor"
-              height="16"
               width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
               aria-hidden="true"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M8.25 4.5l7.5 7.5-7.5 7.5"
-              />
+              <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
-
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60">
-            {images.map((img, idx) => (
-              <button
-                key={img}
-                type="button"
-                aria-label={`View screenshot ${idx + 1}`}
-                aria-current={idx === currentSlide ? "true" : "false"}
-                onClick={() => goToSlide(idx)}
-                className={`h-1.5 rounded-full transition-all duration-200 ${
-                  idx === currentSlide
-                    ? "w-5 bg-white"
-                    : "w-1.5 bg-white/45 hover:bg-white/75"
-                }`}
-              />
-            ))}
-          </div>
-
-          <span className="tabular-nums absolute right-3 bottom-3 py-1 px-2.5 bg-black/60 rounded-full text-white text-xs font-semibold">
-            {currentSlide + 1} / {images.length}
-          </span>
         </>
       )}
     </div>

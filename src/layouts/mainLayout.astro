@@ -7,11 +7,11 @@ interface Props {
 }
 
 const {
-  title = "hymndavinci — Frontend Web Developer",
-  description = "Bintang (hymndavinci) is an aspiring Frontend Developer focused on building clean, responsive, and user-centric web experiences.",
+  title = "hymndavinci, Frontend Web Developer",
+  description = "Bintang builds security checkers, AI gateways, financial web apps, and self-hosted tooling in TypeScript, React, and Next.js.",
 } = Astro.props;
 
-const siteUrl = "https://hymndavinci.dev";
+const siteUrl = "https://hymn-delta.vercel.app";
 const ogImageUrl = `${siteUrl}/ogp.webp`;
 
 const jsonLd = {
@@ -20,9 +20,9 @@ const jsonLd = {
   dateCreated: "2024-10-20T00:00:00+07:00",
   mainEntity: {
     "@type": "Person",
-    name: "Bintang (hymndavinci)",
+    name: "Muhammad Bintang Kurniawan",
     alternateName: "hymndavinci",
-    description: "Frontend Web Developer",
+    description: "Frontend and Full-Stack Web Developer",
     image: `${siteUrl}/furina.webp`,
     url: siteUrl,
     sameAs: [
@@ -42,6 +42,13 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Hedvig+Letters+Serif:opsz@12..24&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
     <link
@@ -63,7 +70,7 @@ const jsonLd = {
     <meta name="author" content="hymndavinci" />
     <meta
       name="keywords"
-      content="hymndavinci, Bintang, Frontend Developer, Web Developer, HTML, CSS, JavaScript, Astro, Tailwind CSS, portfolio"
+      content="hymndavinci, Bintang, Frontend Developer, Web Developer, TypeScript, React, Next.js, Astro, portfolio"
     />
 
     <meta property="og:title" content={title} />
@@ -79,32 +86,10 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <script is:inline>
-      (function () {
-        try {
-          const saved = localStorage.getItem("theme");
-          const prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)"
-          ).matches;
-          const isDark = saved ? saved === "dark" : prefersDark;
-          document.documentElement.classList.toggle("dark", isDark);
-        } catch {
-          document.documentElement.classList.add("dark");
-        }
-      })();
-    </script>
-
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body
-    class="bg-light-fondo-primary dark:bg-dark-fondo-primary text-light-texto-primary dark:text-dark-texto-primary antialiased transition-colors duration-200"
-  >
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold"
-    >
-      Skip to content
-    </a>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
   </body>
 </html>

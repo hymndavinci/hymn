@@ -1,23 +1,162 @@
 ---
-import ProjectCard from "../components/ProjectCard.astro";
 import ProjectModal from "../components/ProjectModal.astro";
 import projects from "../data/projects.json";
+
+const [featured, ...indexProjects] = projects;
 ---
 
-<section id="projects" class="flex flex-col pt-20 pb-16 gap-10">
-  <div class="flex flex-col gap-2">
-    <h2
-      class="font-black tracking-[-0.025em] text-light-texto-primary dark:text-dark-texto-primary text-3xl sm:text-[2.25rem]"
-    >
-      Projects<span class="text-primary dark:text-primary-light">.</span>
-    </h2>
-    <p class="text-[0.98rem] text-light-gray-primary dark:text-dark-gray-primary">
-      Selected web projects — click any preview to inspect details
-    </p>
-  </div>
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section__header">
+      <h2>Four shipped web projects.</h2>
+      <p class="section__note">
+        Real applications from GitHub. Select any proof sheet to inspect the
+        full screenshot and stack.
+      </p>
+    </div>
 
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-    {projects.map((project) => <ProjectCard {...project} />)}
+    <article class="case-lead">
+      <figure class="sheet-figure">
+        <button
+          type="button"
+          class="sheet-trigger crop crop--sheet open-modal-btn"
+          data-target={`modal-${featured.id}`}
+          aria-label={`Inspect ${featured.projectTitle} screenshot`}
+        >
+          <img
+            src={`/projects/${featured.id}/${featured.carouselImages[0]}`}
+            alt={`${featured.projectTitle} application screen`}
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          />
+        </button>
+        <figcaption class="sheet-caption">
+          <span>{featured.projectTitle}, production screenshot</span>
+          <span>Ratio {featured.projectRatio}</span>
+        </figcaption>
+      </figure>
+
+      <div class="case-lead__body">
+        <h3 class="case-lead__title">{featured.projectTitle}</h3>
+        <p class="case-lead__desc">{featured.projectDescription}</p>
+
+        <ul class="tech-line" aria-label={`${featured.projectTitle} technologies`}>
+          {
+            featured.projectTechnologies.map((tech) => (
+              <li class="tech-line__item">
+                <img
+                  class="tech-line__icon"
+                  src={`/icons/${tech.icon}.svg`}
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                />
+                <span>{tech.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="project-actions">
+          {
+            featured.projectSite && (
+              <a
+                href={featured.projectSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn crop"
+              >
+                Open live site
+              </a>
+            )
+          }
+          {
+            featured.projectRepo && (
+              <a
+                href={featured.projectRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="action-link"
+              >
+                Source on GitHub
+              </a>
+            )
+          }
+          <button
+            type="button"
+            class="action-link open-modal-btn"
+            data-target={`modal-${featured.id}`}
+          >
+            Inspect sheet
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <ul class="project-index set">
+      {
+        indexProjects.map((project) => (
+          <li class="project-row">
+            <div class="project-row__thumb">
+              <button
+                type="button"
+                class="sheet-trigger crop open-modal-btn"
+                data-target={`modal-${project.id}`}
+                aria-label={`Inspect ${project.projectTitle} details`}
+              >
+                <img
+                  src={`/projects/${project.id}/${project.carouselImages[0]}`}
+                  alt={`${project.projectTitle} screenshot`}
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <div class="project-row__info">
+              <h3 class="project-row__title">{project.projectTitle}</h3>
+              <p class="project-row__slogan">{project.projectSlogan}</p>
+              <p class="project-row__stack">
+                {project.projectTechnologies.map((t) => t.name).join(", ")}
+              </p>
+            </div>
+
+            <div class="project-row__links">
+              {project.projectSite && (
+                <a
+                  href={project.projectSite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-link"
+                >
+                  Live site
+                </a>
+              )}
+              {project.projectRepo && (
+                <a
+                  href={project.projectRepo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-link"
+                >
+                  GitHub
+                </a>
+              )}
+              <button
+                type="button"
+                class="action-link open-modal-btn"
+                data-target={`modal-${project.id}`}
+              >
+                Inspect
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -26,7 +165,7 @@ import projects from "../data/projects.json";
 <script>
   const openModalButtons = document.querySelectorAll<HTMLElement>(".open-modal-btn");
   const closeModalButtons = document.querySelectorAll<HTMLElement>(".close-modal-btn");
-  const modals = document.querySelectorAll<HTMLElement>(".modal");
+  const modals = document.querySelectorAll<HTMLElement>(".studio-modal");
 
   let activeModal: HTMLElement | null = null;
   let lastTrigger: HTMLElement | null = null;

@@ -1,193 +1,94 @@
-<section
-  id="home"
-  class="min-h-[calc(100svh-4rem)] py-16 sm:py-20 flex flex-col justify-center items-center text-center gap-10 sm:gap-12"
->
-  <div class="flex flex-col items-center gap-6 max-w-[780px]">
-    <h1
-      class="hero-enter text-[2.35rem] sm:text-[3.25rem] md:text-[3.85rem] font-black leading-[1.08] tracking-[-0.03em] text-light-texto-primary dark:text-dark-texto-primary [text-wrap:balance]"
-    >
-      Hi, I'm Bintang — aspiring{" "}
-      <span class="text-primary dark:text-primary-light">Frontend Developer</span>{" "}
-      focused on{" "}
-      <span class="text-primary dark:text-primary-light">Web Development</span>.
-    </h1>
+---
+const wordmarkGlyphs = [
+  { char: "h", advance: 576 },
+  { char: "y", advance: 518 },
+  { char: "m", advance: 862 },
+  { char: "n", advance: 584 },
+  { char: "d", advance: 572 },
+  { char: "a", advance: 510 },
+  { char: "v", advance: 504 },
+  { char: "i", advance: 288 },
+  { char: "n", advance: 584 },
+  { char: "c", advance: 476 },
+  { char: "i", advance: 288 },
+];
+---
 
-    <p
-      class="hero-enter hero-enter-delay-1 text-[1.05rem] sm:text-[1.15rem] leading-[1.65] max-w-[54ch] text-light-texto-secondary dark:text-dark-texto-secondary"
-    >
-      Crafting engaging, responsive, and user-centric web experiences with
-      clean, functional interfaces.
-    </p>
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero__sheet-header">
+      <span>Wordmark proof</span>
+      <span>Hedvig Letters Serif, units of 1000</span>
+      <span id="glyph-readout" class="num">Point at a letter to measure it</span>
+    </div>
+
+    <div class="specimen-stage">
+      <div class="specimen-frame crop crop--sheet">
+        <div class="specimen-wordmark" aria-hidden="true">
+          {
+            wordmarkGlyphs.map((g, idx) => (
+              <span
+                class="specimen-glyph"
+                data-glyph={g.char}
+                data-advance={g.advance}
+                data-index={idx}
+              >
+                {g.char}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="specimen-metrics" aria-hidden="true">
+        <span>Ascender 800</span>
+        <span>Cap height 700</span>
+        <span>x-height 520</span>
+        <span>Baseline 0</span>
+        <span>Descender -247</span>
+      </div>
+    </div>
+
+    <div class="hero__ledge">
+      <h1 class="hero__title">Web software built in Purwokerto.</h1>
+
+      <div class="hero__copy">
+        <p class="hero__lede">
+          Bintang builds security checkers, AI gateways, and financial tools in
+          TypeScript.
+        </p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary crop">See the work</a>
+          <a
+            href="https://github.com/hymndavinci"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn crop"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <div class="hero-enter hero-enter-delay-1 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-    <a
-      href="https://github.com/hymndavinci"
-      class="inline-flex items-center justify-center gap-2.5 h-12 px-7 font-semibold text-[0.98rem] rounded-full bg-light-texto-primary dark:bg-dark-texto-primary text-light-fondo-primary dark:text-dark-fondo-primary hover:opacity-90 active:scale-[0.98] transition-all duration-150"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Visit hymndavinci's GitHub profile"
-    >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M12 0.2975C5.37 0.2975 0 5.6675 0 12.2975C0 17.5975 3.438 22.0975 8.205 23.7975C8.805 23.8975 9.025 23.5475 9.025 23.2475C9.025 22.9775 9.015 22.1975 9.01 21.1975C5.6725 21.8975 4.9675 19.6475 4.9675 19.6475C4.4225 18.2475 3.6325 17.8975 3.6325 17.8975C2.5475 17.1475 3.7175 17.1625 3.7175 17.1625C4.9225 17.2525 5.555 18.4075 5.555 18.4075C6.6175 20.1975 8.35 19.6725 9.045 19.3725C9.145 18.5975 9.455 18.0725 9.8 17.7725C7.145 17.4725 4.343 16.3975 4.343 11.6975C4.343 10.3475 4.805 9.2475 5.585 8.3975C5.465 8.0975 5.045 6.8475 5.695 5.2475C5.695 5.2475 6.735 4.9275 8.995 6.4075C9.985 6.1375 11.045 6.0025 12.105 5.9975C13.165 6.0025 14.225 6.1375 15.215 6.4075C17.475 4.9275 18.515 5.2475 18.515 5.2475C19.165 6.8475 18.745 8.0975 18.625 8.3975C19.405 9.2475 19.8675 10.3475 19.8675 11.6975C19.8675 16.4075 17.06 17.4675 14.395 17.7625C14.84 18.1475 15.235 18.8975 15.235 20.0475C15.235 21.6475 15.22 22.8675 15.22 23.2475C15.22 23.5475 15.44 23.9025 16.045 23.7925C20.81 22.0925 24.25 17.5975 24.25 12.2975C24.25 5.6675 18.88 0.2975 12.25 0.2975H12Z"
-        ></path>
-      </svg>
-      <span>GitHub</span>
-    </a>
-
-    <a
-      href="#contact"
-      class="inline-flex items-center justify-center gap-2.5 h-12 px-7 font-semibold text-[0.98rem] rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-light-fondo-secondary dark:bg-dark-fondo-secondary text-light-texto-primary dark:text-dark-texto-primary hover:border-primary/50 dark:hover:border-primary-light/50 active:scale-[0.98] transition-all duration-150"
-      aria-label="Jump to contact section"
-    >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M8 10h8M8 14h4M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5L2.5 21.5l4.5-.838A9.955 9.955 0 0012 22z"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-      <span>Contact</span>
-    </a>
-  </div>
-
-  <ul
-    aria-label="Developer activity highlights"
-    class="hero-enter hero-enter-delay-2 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 pt-4 border-t border-black/[0.08] dark:border-white/[0.09] text-light-gray-primary dark:text-dark-gray-primary"
-  >
-    <li class="flex items-center gap-2.5">
-      <span
-        id="experience-years"
-        class="tabular-nums font-extrabold text-[1.05rem] text-light-texto-primary dark:text-dark-texto-primary px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] min-w-[3rem] text-center"
-      >
-        —
-      </span>
-      <span class="text-xs leading-tight text-left">
-        Years on<br />GitHub
-      </span>
-    </li>
-
-    <li
-      aria-hidden="true"
-      class="hidden sm:block h-7 w-px bg-black/[0.1] dark:bg-white/[0.12]"
-    >
-    </li>
-
-    <li class="flex items-center gap-2.5">
-      <span
-        id="commit-count"
-        class="tabular-nums font-extrabold text-[1.05rem] text-light-texto-primary dark:text-dark-texto-primary px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] min-w-[3.25rem] text-center"
-      >
-        —
-      </span>
-      <span class="text-xs leading-tight text-left">
-        Commits<br />pushed
-      </span>
-    </li>
-
-    <li
-      aria-hidden="true"
-      class="hidden sm:block h-7 w-px bg-black/[0.1] dark:bg-white/[0.12]"
-    >
-    </li>
-
-    <li class="flex items-center gap-2.5">
-      <span
-        class="tabular-nums font-extrabold text-[1.05rem] text-light-texto-primary dark:text-dark-texto-primary px-2.5 py-1 rounded-lg bg-black/[0.04] dark:bg-white/[0.06] min-w-[3rem] text-center"
-      >
-        1k+
-      </span>
-      <span class="text-xs leading-tight text-left">
-        Cups of<br />coffee
-      </span>
-    </li>
-  </ul>
 </section>
 
 <script>
-  const CACHE_KEY = "hymndavinci_gh_stats_v1";
-  const CACHE_TTL_MS = 15 * 60 * 1000;
+  const readout = document.getElementById("glyph-readout");
+  const glyphs = document.querySelectorAll<HTMLElement>(".specimen-glyph");
 
-  const expEl = document.getElementById("experience-years");
-  const commitEl = document.getElementById("commit-count");
-
-  const renderStats = (years: string, commits: string) => {
-    if (expEl) expEl.textContent = years;
-    if (commitEl) commitEl.textContent = commits;
-  };
-
-  const loadGitHubStats = async () => {
-    try {
-      const raw = sessionStorage.getItem(CACHE_KEY);
-      if (raw) {
-        const cached = JSON.parse(raw);
-        if (Date.now() - cached.ts < CACHE_TTL_MS) {
-          renderStats(cached.years, cached.commits);
-          return;
-        }
+  glyphs.forEach((glyph) => {
+    const show = () => {
+      glyphs.forEach((g) => g.removeAttribute("data-active"));
+      glyph.setAttribute("data-active", "true");
+      if (readout) {
+        const ch = glyph.dataset.glyph ?? "";
+        const adv = glyph.dataset.advance ?? "";
+        readout.textContent = `Glyph "${ch}" advance ${adv} u`;
       }
-    } catch {
-      // Ignore storage errors
-    }
+    };
 
-    const headers = { Accept: "application/vnd.github+json" };
-
-    const [userResult, commitsResult] = await Promise.allSettled([
-      fetch("https://api.github.com/users/hymndavinci", { headers }).then((r) =>
-        r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))
-      ),
-      fetch("https://api.github.com/search/commits?q=author:hymndavinci", {
-        headers,
-      }).then((r) =>
-        r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))
-      ),
-    ]);
-
-    let years = "—";
-    if (userResult.status === "fulfilled" && userResult.value?.created_at) {
-      const createdYear = new Date(userResult.value.created_at).getFullYear();
-      const diff = Math.max(1, new Date().getFullYear() - createdYear);
-      years = `${diff}+`;
-    }
-
-    let commits = "—";
-    if (
-      commitsResult.status === "fulfilled" &&
-      typeof commitsResult.value?.total_count === "number"
-    ) {
-      commits = commitsResult.value.total_count.toLocaleString();
-    }
-
-    renderStats(years, commits);
-
-    if (years !== "—" || commits !== "—") {
-      try {
-        sessionStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ ts: Date.now(), years, commits })
-        );
-      } catch {
-        // Ignore storage errors
-      }
-    }
-  };
-
-  loadGitHubStats();
+    glyph.addEventListener("mouseenter", show);
+    glyph.addEventListener("click", show);
+  });
 </script>

@@ -1,45 +1,68 @@
-<section
-  id="about"
-  class="flex flex-col-reverse md:flex-row pt-20 pb-16 items-start md:items-center justify-between gap-10 md:gap-14"
->
-  <article class="flex flex-col gap-6 flex-1">
-    <h2
-      class="font-black tracking-[-0.025em] text-light-texto-primary dark:text-dark-texto-primary text-3xl sm:text-[2.25rem]"
-    >
-      About me<span class="text-primary dark:text-primary-light">.</span>
-    </h2>
-    <div
-      class="flex flex-col gap-4 max-w-[60ch] text-[1.02rem] leading-[1.72] text-light-texto-secondary dark:text-dark-texto-secondary"
-    >
-      <p>
-        I am an aspiring Frontend Developer with a deep passion for crafting
-        engaging, responsive, and user-centric web experiences. With a solid
-        foundation in HTML, CSS, and JavaScript, I am actively developing my
-        skills in modern frontend frameworks such as React and Vue.js. I'm
-        dedicated to translating design concepts into clean, functional
-        interfaces that elevate user interaction and accessibility.
-      </p>
-      <p>
-        Looking ahead, I am eager to continue refining my expertise in web
-        development, with a strong focus on creating intuitive, dynamic, and
-        high-performance applications. I am committed to continuous learning,
-        staying up to date with emerging technologies, and contributing
-        meaningfully to forward-thinking projects that push the boundaries of
-        frontend development.
-      </p>
-    </div>
-  </article>
+---
+import educationDegrees from "../data/education.json";
+---
 
-  <div
-    class="shrink-0 rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] bg-light-fondo-secondary dark:bg-dark-fondo-secondary w-[176px] h-[176px] sm:w-[210px] sm:h-[210px]"
-  >
-    <img
-      class="w-full h-full object-cover object-top"
-      src="/furina.webp"
-      alt="Portrait of Bintang (hymndavinci)"
-      width="210"
-      height="210"
-      loading="lazy"
-    />
+<section id="about" class="section section--tinted">
+  <div class="container">
+    <div class="about-spread">
+      <div class="about-prose">
+        <h2>About Bintang.</h2>
+        <p>
+          I study software and web development in Purwokerto and build frontend
+          and full-stack tools in TypeScript, React, Next.js, and Astro. My work
+          focuses on clear interfaces that solve specific everyday problems
+          without sign-up walls.
+        </p>
+        <p>
+          Recent projects cover security breach checks, multi-provider AI
+          routing, bookkeeping for Indonesian small merchants, and self-hosted
+          Node.js dashboards.
+        </p>
+
+        <div id="education" class="education-block">
+          <h3 class="education-block__title">Education</h3>
+          <ul class="education-list set">
+            {
+              educationDegrees.map((ed) => (
+                <li class="education-row">
+                  <div class="education-row__crest">
+                    <img
+                      src={`/education/${ed.educationPicture}`}
+                      alt={`${ed.educationCompany} crest`}
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <div class="education-row__degree">{ed.educationTitle}</div>
+                    <div class="education-row__school">
+                      {ed.educationCompany}, {ed.educationType}
+                    </div>
+                  </div>
+                  <span class="education-row__time">{ed.educationTime}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <figure class="portrait-figure sheet-figure">
+        <div class="portrait-frame crop crop--sheet">
+          <img
+            src="/furina.webp"
+            alt="Portrait of Muhammad Bintang Kurniawan"
+            width="380"
+            height="475"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="sheet-caption">
+          <span>Muhammad Bintang Kurniawan</span>
+          <span>Purwokerto, ID</span>
+        </figcaption>
+      </figure>
+    </div>
   </div>
 </section>
